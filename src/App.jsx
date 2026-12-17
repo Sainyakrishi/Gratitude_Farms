@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { LEGACY_ROUTES } from './lib/routes.js';
 import { currentUser, signOut } from './lib/admin-auth.js';
+import { trackPageView } from './lib/analytics.js';
 
 import Home from './pages/Home.jsx';
 import AboutUs from './pages/AboutUs.jsx';
@@ -45,6 +46,19 @@ function ScrollToTop() {
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
+
+  return null;
+}
+
+/** Sends a GA4 page view on every route change. Does nothing until an ID is set. */
+function Analytics() {
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    // Wait a tick so the page has set its own document.title first.
+    const t = setTimeout(() => trackPageView(pathname + search), 0);
+    return () => clearTimeout(t);
+  }, [pathname, search]);
 
   return null;
 }
@@ -105,6 +119,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <Analytics />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about-us" element={<AboutUs />} />

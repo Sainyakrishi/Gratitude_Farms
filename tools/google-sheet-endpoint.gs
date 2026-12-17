@@ -50,8 +50,6 @@ const COLUMNS = {
 // notifications to come from that address.
 const NOTIFY = [
   'info@sainyakrishi.com',
-  'sandeep@sainyakrishi.com',
-  'srihari@sainyakrishi.com',
   'vpsharma@sainyakrishi.com',
   'krushna@sainyakrishi.com',
   'nishad@sainyakrishi.com'

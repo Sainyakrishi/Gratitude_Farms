@@ -15,6 +15,10 @@ export const CONTACT = {
   }
 };
 
+// Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX' (GA > Admin > Data
+// streams > Web). While it is null nothing loads and no data is collected.
+export const GA_MEASUREMENT_ID = null;
+
 // ---------------------------------------------------------------------------
 // Form delivery
 //
